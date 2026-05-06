@@ -1,0 +1,41 @@
+/* Admin-specific overrides */
+body { background: var(--bg); }
+.admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.admin-content { padding: 36px; overflow-x: auto; }
+
+.tab-btn {
+    background: none; border: none; padding: 10px 20px;
+    color: var(--text-muted); cursor: pointer; font-size: 13px;
+    font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+    border-bottom: 2px solid transparent; transition: all 0.2s;
+    font-family: var(--font-sans);
+}
+.tab-btn.active, .tab-btn:hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+.tab-panel { display: none; margin-top: 24px; }
+.tab-panel.active { display: block; }
+.tabs { border-bottom: 1px solid var(--border); margin-bottom: 0; display: flex; gap: 4px; }
+
+.badge {
+    display: inline-block; padding: 3px 10px; border-radius: 10px;
+    font-size: 11px; font-weight: 600; text-transform: capitalize; letter-spacing: 0.5px;
+}
+.badge-pending    { background: rgba(201,168,76,0.15); color: var(--gold); }
+.badge-processing { background: rgba(85,136,224,0.15); color: var(--blue); }
+.badge-shipped    { background: rgba(85,136,224,0.15); color: var(--blue); }
+.badge-delivered  { background: rgba(76,175,130,0.15); color: var(--green); }
+.badge-cancelled  { background: rgba(224,85,85,0.15); color: var(--red); }
+.badge-admin      { background: rgba(201,168,76,0.15); color: var(--gold); }
+.badge-customer   { background: rgba(138,136,152,0.15); color: var(--text-muted); }
+.badge-active     { background: rgba(76,175,130,0.15); color: var(--green); }
+.badge-inactive   { background: rgba(224,85,85,0.15); color: var(--red); }
+
+.search-box {
+    display: flex; gap: 10px; align-items: center; margin-bottom: 20px;
+}
+.search-box input { flex: 1; max-width: 320px; }
+
+@media (max-width: 900px) {
+    .admin-layout { grid-template-columns: 1fr; }
+    .admin-sidebar { display: none; }
+    .admin-content { padding: 20px; }
+}
